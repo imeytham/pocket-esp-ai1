@@ -1,3 +1,4 @@
+
 name: Build ESP32-C3 firmware
 
 on:
@@ -10,24 +11,32 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     container:
       image: espressif/idf:v6.0.2
+
     defaults:
       run:
         shell: bash
         working-directory: source/xiaozhi-esp32
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Configure ESP32-C3 target
-        run: idf.py set-target esp32c3
+      - name: Check ESP-IDF environment
+        run: |
+          echo "IDF_PATH=$IDF_PATH"
+          test -f "$IDF_PATH/export.sh"
+          source "$IDF_PATH/export.sh"
+          idf.py --version
 
-      - name: Build firmware
-        run: idf.py build
-
-      - name: Create merged flash image
-        run: idf.py merge-bin -o build/merged-flash.bin
+      - name: Build ESP32-C3 firmware
+        run: |
+          source "$IDF_PATH/export.sh"
+          idf.py set-target esp32c3
+          idf.py build
+          idf.py merge-bin -o build/merged-flash.bin
 
       - name: Collect firmware files
         run: |
