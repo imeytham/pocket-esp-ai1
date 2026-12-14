@@ -96,11 +96,11 @@ private:
         };
 
         adc_continuous_config_t adc_cfg = {
-            .sample_freq_hz = static_cast<uint32_t>(AUDIO_INPUT_SAMPLE_RATE),
-            .conv_mode = ADC_CONV_SINGLE_UNIT_1,
-            .format = ADC_DIGI_OUTPUT_FORMAT_TYPE2,
-            .pattern_num = 1,
-            .adc_pattern = &pattern,
+             .pattern_num = 1,
+             .adc_pattern = &pattern,
+             .sample_freq_hz = static_cast<uint32_t>(AUDIO_INPUT_SAMPLE_RATE),
+             .conv_mode = ADC_CONV_SINGLE_UNIT_1,
+             .format = ADC_DIGI_OUTPUT_FORMAT_TYPE2,
         };
         ESP_ERROR_CHECK(adc_continuous_config(adc_handle_, &adc_cfg));
         ESP_LOGI(TAG, "MAX9814 ADC initialized on GPIO%d", MIC_ADC_GPIO);
